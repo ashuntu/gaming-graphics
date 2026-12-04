@@ -1,0 +1,13 @@
+name: rebuild-snap
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ashuntu/desktop-engineering/gh-actions/snap/launchpad-rebuild@snap-rebuild
+        with:
+          snap-name: kisak-fresh-core26
+          credentials: ${{ secrets.LP_CREDENTIALS }}
